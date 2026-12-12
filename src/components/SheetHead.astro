@@ -6,15 +6,13 @@ interface Props {
   icon: string;
   color: string;
   blurb?: string;
-  count?: number;
 }
-const { title, icon, color, blurb, count } = Astro.props;
+const { title, icon, color, blurb } = Astro.props;
 ---
 <header class="sheet-head" style={`--accent:${color}`}>
   <div class="head-row">
     <span class="head-icon"><Icon name={icon} size={46} /></span>
     <h1>{title}</h1>
-    {count !== undefined && count > 0 && <span class="head-count hand">{count} {count === 1 ? 'card' : 'cards'}</span>}
   </div>
   <svg class="squiggle" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true">
     <path d="M2 9c18-8 30 6 48 0s30-8 48 0 30 6 48 0 30-8 48 0 26 5 44-1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />

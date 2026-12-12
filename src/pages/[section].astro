@@ -19,7 +19,7 @@ const groups = [...new Set(items.map((i) => i.card.group).filter((g): g is strin
 ---
 <PaintWindow title={section.label} active={section.id} description={section.blurb ? `${section.label}: ${section.blurb}` : `${section.label} - ${SITE.name}`}>
   <div class="sheet-content">
-    <SheetHead title={section.label} icon={section.icon} color={section.color} blurb={section.blurb} count={items.length}>
+    <SheetHead title={section.label} icon={section.icon} color={section.color} blurb={section.blurb}>
       {groups.length > 1 && (
         <div class="filters" role="group" aria-label="Filter">
           <button class="filter" data-filter="" aria-pressed="true">All</button>
