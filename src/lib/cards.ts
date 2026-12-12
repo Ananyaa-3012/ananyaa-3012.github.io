@@ -19,6 +19,8 @@ export interface CardData {
   /** a standalone page for this entry (blog posts) */
   href?: string;
   hasBody: boolean;
+  /** icon name from src/lib/icons.ts; defaults to the section's icon */
+  icon?: string;
 }
 
 type AnyEntry = CollectionEntry<SectionId>;
@@ -78,9 +80,39 @@ export async function loadSection(id: SectionId): Promise<SectionItem[]> {
           id: e.id,
           title: e.data.title,
           subtitle: e.data.summary,
+          meta: e.data.period,
           chips: e.data.tech,
           highlights: e.data.highlights,
           links: e.data.links,
+          hasBody: hasBody(e),
+        },
+      }));
+    case 'leadership':
+      return (await getCollection('leadership')).sort(byOrder).map((e) => ({
+        entry: e,
+        card: {
+          id: e.id,
+          title: e.data.title,
+          subtitle: e.data.org,
+          meta: [`${e.data.start} – ${e.data.end}`, e.data.location].filter(Boolean).join(' · '),
+          chips: e.data.tags,
+          highlights: e.data.highlights,
+          links: [],
+          hasBody: hasBody(e),
+        },
+      }));
+    case 'personal':
+      return (await getCollection('personal')).sort(byOrder).map((e) => ({
+        entry: e,
+        card: {
+          id: e.id,
+          title: e.data.title,
+          subtitle: e.data.summary,
+          meta: e.data.since,
+          chips: e.data.items,
+          highlights: e.data.highlights,
+          links: [],
+          icon: e.data.icon,
           hasBody: hasBody(e),
         },
       }));
@@ -107,6 +139,7 @@ export async function loadSection(id: SectionId): Promise<SectionItem[]> {
           chips: e.data.items,
           highlights: [],
           links: [],
+          icon: e.data.icon,
           hasBody: hasBody(e),
         },
       }));

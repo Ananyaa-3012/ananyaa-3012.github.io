@@ -8,4 +8,5 @@ tags: ["Observability", "Spring Boot", "JVM", "AWS ALB"]
 order: 2
 ---
 
-- Built and deployed production observability for Spring Boot, JVM and AWS ALB services, giving teams unified, real-time visibility into application and infrastructure health.
+- Built and deployed end-to-end observability for Spring Boot, JVM and AWS ALB services, giving teams unified, real-time visibility into application performance and infrastructure health.
+- Delivered rapid, production-ready monitoring setups that sped up issue detection and gave teams actionable, real-time insights.

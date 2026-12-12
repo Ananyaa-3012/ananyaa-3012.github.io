@@ -33,12 +33,40 @@ const experience = defineCollection({
   }),
 });
 
+const leadership = defineCollection({
+  loader: folder('leadership'),
+  schema: z.object({
+    title: z.string(),
+    org: z.string(),
+    location: z.string().optional(),
+    start: z.string(),
+    end: z.string(),
+    tags: z.array(z.string()).default([]),
+    highlights: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
+const personal = defineCollection({
+  loader: folder('personal'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().optional(),
+    since: z.string().optional(),
+    icon: z.string().optional(),
+    items: z.array(z.string()).default([]),
+    highlights: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
 const projects = defineCollection({
   loader: folder('projects'),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
     tech: z.array(z.string()).default([]),
+    period: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     links: z.array(link).default([]),
     order: z.number().default(0),
@@ -59,6 +87,7 @@ const skills = defineCollection({
   loader: folder('skills'),
   schema: z.object({
     title: z.string(),
+    icon: z.string().optional(),
     items: z.array(z.string()).default([]),
     order: z.number().default(0),
   }),
@@ -75,4 +104,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { education, experience, projects, courses, skills, blog };
+export const collections = { education, experience, projects, leadership, courses, personal, skills, blog };

@@ -1,5 +1,6 @@
 ---
 title: "Programming Languages"
-items: ["Python", "C", "C++", "Java", "R"]
-order: 6
+icon: pen
+items: ["Python", "C", "C++", "Java", "JavaScript", "R"]
+order: 5
 ---

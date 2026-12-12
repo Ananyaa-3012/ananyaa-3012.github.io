@@ -5,7 +5,8 @@ location: Chennai, Tamil Nadu
 start: "11/2023"
 end: "01/2024"
 tags: ["Teaching", "C"]
-order: 3
+order: 4
 ---
 
-- Co-designed the C programming lab syllabus with the instructor; guided lab sessions, evaluated students and gave feedback.
+- Helped design and deliver the C programming lab syllabus, working with the instructor to cover the core concepts thoroughly.
+- Guided students through lab sessions, clarified difficult topics, evaluated performance and gave constructive feedback.

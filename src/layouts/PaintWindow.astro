@@ -1,4 +1,6 @@
 ---
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/700.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Ribbon from '../components/Ribbon.astro';
@@ -196,7 +198,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <!-- ============ Peek templates shared by every page ============ -->
     <template id="peek-about" data-title="About me">
       <div class="peek-head about-head">
-        <img class="photo" src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="140" height="140" />
+        <img class="photo" src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="200" height="200" />
         <div>
           <h2>Hi, I'm {SITE.name}</h2>
           <p class="peek-sub">{SITE.tagline}</p>

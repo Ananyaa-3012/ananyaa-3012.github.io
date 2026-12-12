@@ -1,14 +1,22 @@
 ---
 import type { CardData } from '../lib/cards';
+import Icon from './Icon.astro';
 
 interface Props {
   card: CardData;
+  icon: string;
+  color: string;
 }
-const { card } = Astro.props;
+const { card, icon, color } = Astro.props;
 ---
-<div class="peek-head">
-  <h2>{card.title}</h2>
-  {card.subtitle && <p class="peek-sub">{card.subtitle}</p>}
+<div class="peek-head" style={`--accent:${color}`}>
+  <div class="peek-title-row">
+    <span class="peek-icon"><Icon name={card.icon ?? icon} size={40} /></span>
+    <div>
+      <h2>{card.title}</h2>
+      {card.subtitle && <p class="peek-sub">{card.subtitle}</p>}
+    </div>
+  </div>
   {card.meta && <p class="peek-meta">{card.meta}</p>}
   {card.highlights.length > 0 && <p class="card-highlights">{card.highlights.map((h) => <span class="hl">{h}</span>)}</p>}
   {card.chips.length > 0 && <p class="chips">{card.chips.map((c) => <span class="chip-tag">{c}</span>)}</p>}

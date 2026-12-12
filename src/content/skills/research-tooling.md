@@ -1,5 +1,6 @@
 ---
 title: "Research Tooling"
-items: ["LaTeX", "Linux", "Git", "Docker", "conda", "GPU workstation management"]
-order: 5
+icon: book
+items: ["LaTeX", "GPU workstation management", "GitHub", "Gemini API"]
+order: 12
 ---

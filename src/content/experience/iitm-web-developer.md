@@ -5,7 +5,8 @@ location: Chennai, Tamil Nadu
 start: "04/2024"
 end: "06/2024"
 tags: ["Web development", "Accessibility"]
-order: 4
+order: 3
 ---
 
-- Unified web pages built on different templates into one consistent, accessible and maintainable design.
+- Standardized and cleaned up web pages originally built on different templates, unifying design and layout for a consistent, professional look.
+- Improved user experience and accessibility, and made the site easier to maintain and update.

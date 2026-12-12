@@ -1767,3 +1767,421 @@ html:not(.ribbon-collapsed) .when-collapsed {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Playful layer: handwriting, section headers, taped cards, the big hello note
+   ========================================================================== */
+
+:root {
+  --hand: 'Caveat', 'Segoe Print', 'Comic Neue', cursive;
+  --highlight: #fff27a;
+  --paper-warm: #fffdf6;
+}
+
+[data-theme='dark'] {
+  --highlight: #8a6f00;
+  --paper-warm: #2b2a27;
+}
+
+.hand {
+  font-family: var(--hand);
+  font-weight: 500;
+}
+
+/* ---- section header ---- */
+
+.sheet-head {
+  max-width: none;
+  margin-bottom: 34px;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.head-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: rotate(-4deg);
+}
+
+.sheet-head h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+}
+
+.head-count {
+  font-size: 22px;
+  color: var(--muted);
+  transform: rotate(-3deg) translateY(4px);
+}
+
+.squiggle {
+  display: block;
+  width: min(300px, 70%);
+  height: 14px;
+  margin: 4px 0 0 78px;
+  color: var(--accent);
+}
+
+.sheet-head .blurb {
+  margin: 6px 0 0 80px;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--muted-strong);
+}
+
+.sheet-head .filters {
+  margin-left: 80px;
+}
+
+/* ---- taped cards ---- */
+
+.card-band {
+  display: none;
+}
+
+.card {
+  padding: 22px 18px 16px;
+  background: var(--paper-warm);
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--card-border));
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--accent) 22%, var(--card-shadow));
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow: 5px 8px 0 color-mix(in srgb, var(--accent) 30%, var(--card-shadow));
+}
+
+.card-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape, -3deg));
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  border-left: 2px dotted rgba(255, 255, 255, 0.45);
+  border-right: 2px dotted rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.card-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0.9;
+  transform: rotate(8deg);
+}
+
+.card-title {
+  padding-right: 30px;
+  font-size: 17px;
+}
+
+.card-more {
+  align-self: flex-end;
+  margin-top: 6px;
+  font-family: var(--hand);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent);
+  filter: brightness(0.85);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+[data-theme='dark'] .card-more {
+  filter: brightness(1.4);
+}
+
+.card:hover .card-more,
+.card:focus-visible .card-more {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .card-more {
+    opacity: 1;
+  }
+}
+
+.empty-note {
+  font-size: 28px;
+}
+
+/* ---- peek ---- */
+
+.peek-head {
+  border-bottom: 2px dashed var(--sep);
+}
+
+.peek-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.peek-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent, #3f78c6) 16%, transparent);
+  transform: rotate(-4deg);
+}
+
+.peek-empty {
+  font-size: 22px;
+  font-style: normal;
+}
+
+.about-head .photo {
+  width: 200px;
+  height: 200px;
+  transform: rotate(-2deg);
+}
+
+/* ---- photo frame ---- */
+
+.photo {
+  background: #fff;
+  padding: 6px;
+}
+
+/* ---- the big hello note ---- */
+
+.big-note {
+  left: max(20px, calc(50% - 560px));
+  top: 30px;
+  width: min(1120px, calc(100% - 40px));
+  transform: rotate(-0.4deg);
+  box-shadow: 4px 6px 0 var(--card-shadow), 0 18px 40px rgba(60, 50, 0, 0.12);
+}
+
+.big-note .note-grip {
+  font-size: 13px;
+  padding: 3px 3px 3px 10px;
+}
+
+.big-note .note-grip span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.big-note .note-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: start;
+  padding: 30px 38px 10px;
+  font-size: 15px;
+}
+
+.polaroid {
+  position: relative;
+  margin: 8px 0 0;
+  padding: 12px 12px 6px;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.14), 0 10px 24px rgba(0, 0, 0, 0.12);
+  transform: rotate(-3deg);
+  transition: transform 0.25s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid img {
+  display: block;
+  width: clamp(200px, 24vw, 300px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroid figcaption {
+  padding: 8px 0 2px;
+  text-align: center;
+  font-size: 26px;
+  color: #333;
+}
+
+.polaroid .tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  transform: translateX(-50%) rotate(4deg);
+  background: rgba(153, 217, 234, 0.75);
+  border-left: 2px dotted rgba(255, 255, 255, 0.6);
+  border-right: 2px dotted rgba(255, 255, 255, 0.6);
+}
+
+.note-main {
+  min-width: 0;
+}
+
+.big-note .hello {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--muted-strong);
+}
+
+.big-note h1 {
+  margin: 4px 0 10px;
+  font-size: clamp(38px, 5.5vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.name-mark {
+  padding: 0 0.12em;
+  background: linear-gradient(transparent 52%, var(--highlight) 52%, var(--highlight) 90%, transparent 90%);
+}
+
+.big-note .lede {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.facts {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 620px;
+  margin-bottom: 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px 10px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: color-mix(in srgb, var(--c) 14%, var(--paper-warm));
+  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--c) 40%, transparent);
+  transform: rotate(var(--r));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: rotate(0deg) translateY(-3px) scale(1.04);
+  box-shadow: 3px 6px 0 color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.tile .icon {
+  transition: transform 0.2s ease;
+}
+
+.tile:hover .icon {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.socials a:hover {
+  text-decoration: underline;
+}
+
+.note-hint {
+  margin: 8px 0 0;
+  padding: 10px 38px 16px;
+  font-size: 22px;
+  color: var(--muted-strong);
+  border-top: 2px dashed var(--note-border);
+}
+
+@media (max-width: 760px) {
+  .big-note {
+    left: 10px;
+    top: 14px;
+    width: calc(100% - 20px);
+    transform: none;
+  }
+  .big-note .note-body {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px 20px 6px;
+  }
+  .polaroid {
+    justify-self: center;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .polaroid img {
+    width: min(260px, 64vw);
+  }
+  .note-hint {
+    padding: 10px 20px 14px;
+  }
+  .head-icon {
+    width: 52px;
+    height: 52px;
+  }
+  .squiggle,
+  .sheet-head .blurb,
+  .sheet-head .filters {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .polaroid,
+  .tile .icon {
+    transition: none;
+  }
+}

@@ -1,28 +1,50 @@
 ---
 import PaintWindow from '../layouts/PaintWindow.astro';
+import Icon from '../components/Icon.astro';
 import { SITE, SECTIONS } from '../config/site';
 ---
 <PaintWindow title="Untitled" active="home">
-  <aside class="sheet-note" id="intro-note" aria-label="Introduction">
-    <div class="note-grip" title="Drag me">
-      <span>hello.txt</span>
+  <aside class="sheet-note big-note" id="intro-note" aria-label="Introduction">
+    <div class="note-grip" title="Drag me around">
+      <span><Icon name="newdoc" size={14} /> hello.txt</span>
       <button class="note-close" aria-label="Hide this note" title="Hide this note">×</button>
     </div>
     <div class="note-body">
-      <div class="note-intro">
-        <img class="photo" src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="88" height="88" />
-        <h1>Hi, I'm {SITE.name}.</h1>
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="300" height="300" />
+        <figcaption class="hand">that's me! ✿</figcaption>
+      </figure>
+
+      <div class="note-main">
+        <p class="hand hello">hello there, I'm</p>
+        <h1><span class="name-mark">{SITE.name}</span></h1>
+        <p class="lede">{SITE.tagline}</p>
+
+        <ul class="facts">
+          <li><Icon name="chip" size={24} /><span>Project Associate at <b>IIT Madras</b>, Wadhwani School of Data Science and AI</span></li>
+          <li><Icon name="cap" size={24} /><span><b>B.S.</b> Data Science (IIT Madras) and <b>B.Sc.</b> Computer Science (M.O.P. Vaishnav)</span></li>
+          <li><Icon name="mandolin" size={24} /><span>Indian classical mandolin player since <b>2015</b></span></li>
+          <li><Icon name="yarn" size={24} /><span>Crocheter on the side</span></li>
+          <li><Icon name="pin" size={24} /><span>{SITE.location}</span></li>
+        </ul>
+
+        <nav class="tiles" aria-label="Sections">
+          {SECTIONS.map((s, i) => (
+            <a class="tile" href={`/${s.id}/`} style={`--c:${s.color};--r:${[-2, 1.5, -1, 2, -1.5, 1, -2, 1.5][i % 8]}deg`}>
+              <Icon name={s.icon} size={30} />
+              <span>{s.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div class="socials">
+          <a href={SITE.github} target="_blank" rel="noopener"><Icon name="github" size={22} />GitHub</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={22} />LinkedIn</a>
+          <a href={`mailto:${SITE.email}`}><Icon name="envelope" size={22} />Email</a>
+        </div>
       </div>
-      <p>AI researcher at IIT Madras, using LLMs to reverse engineer firmware and binaries.</p>
-      <p>This whole page is a working Paint canvas. Pick a tool up top and doodle.</p>
-      <p class="note-links">
-        {SECTIONS.map((s) => <a href={`/${s.id}/`}>{s.label}</a>)}
-      </p>
-      <p class="note-links small">
-        <a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        <a href={`mailto:${SITE.email}`}>Email</a>
-      </p>
     </div>
+    <p class="note-hint hand">psst... this whole page is a working Paint canvas. grab a brush up top and doodle all around this note ✎</p>
   </aside>
 </PaintWindow>

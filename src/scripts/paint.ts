@@ -125,11 +125,15 @@ function layout() {
   const w = userSize?.w ?? Math.max(240, workspace.clientWidth - pad * 2 - 10 - extra);
   const h = userSize?.h ?? Math.max(160, workspace.clientHeight - pad * 2 - 10 - extra);
   sheet.style.width = `${w}px`;
+  let h2 = h;
+  // On the home page, grow the sheet so the hello note always fits (with room to doodle below it).
+  const note = $('#intro-note');
+  if (note && !userSize) h2 = Math.max(h, note.offsetTop + note.offsetHeight + 90);
   if (content) {
     sheet.style.height = '';
     sheet.style.minHeight = `${h}px`;
   } else {
-    sheet.style.height = `${h}px`;
+    sheet.style.height = `${h2}px`;
   }
   measure();
 }
@@ -1546,11 +1550,57 @@ addEventListener('themechange', (e) => {
   syncUI();
 });
 
+/* ================================================================ home page doodles */
+
+/** A few doodles drawn straight onto the canvas around the hello note. Visitors can erase them. */
+function drawDoodles() {
+  const note = $('#intro-note');
+  if (!note) return;
+  const n = { x: note.offsetLeft, y: note.offsetTop, w: note.offsetWidth, h: note.offsetHeight };
+  const ink = THEME_COLORS[getTheme()][0];
+  const saved = { outline: state.outline, fill: state.fill, sizeIdx: state.sizeIdx };
+  state.outline = 'solid';
+  state.fill = 'solid';
+  state.sizeIdx = 1;
+  const star = (x: number, y: number, s: number, fill: string) =>
+    drawShape(ctx, 'star5', { x, y }, { x: x + s, y: y + s }, '#c98a00', fill, false);
+  // sparkles off the top-right corner of the note
+  if (n.x + n.w + 10 < W) star(n.x + n.w - 18, Math.max(4, n.y - 26), 34, '#ffc90e');
+  star(n.x + n.w - 60, Math.max(2, n.y - 16), 18, '#fff200');
+  // a heart and a squiggle under the note
+  const below = n.y + n.h + 22;
+  if (below + 40 < H) {
+    drawShape(ctx, 'heart', { x: n.x + n.w - 80, y: below }, { x: n.x + n.w - 44, y: below + 32 }, '#c0466b', '#ffaec9', false);
+    const s = newStroke({ x: n.x + 24, y: below + 16 }, '#00a2e8');
+    s.size = 4;
+    let prev = { x: n.x + 24, y: below + 16 };
+    for (let i = 1; i <= 60; i++) {
+      const q = { x: n.x + 24 + i * 4, y: below + 16 + Math.sin(i / 4) * 9 };
+      brushSegment(ctx, 'brush', s, prev, q);
+      prev = q;
+    }
+    ctx.save();
+    ctx.fillStyle = ink;
+    ctx.font = '500 26px Caveat, cursive';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('← go on, doodle here', n.x + 24 + 250, below + 16);
+    ctx.restore();
+  }
+  Object.assign(state, saved);
+}
+
 /* ================================================================ start */
 
 buildGallery();
 buildBrushMenu();
 layout();
+{
+  const note = $('#intro-note');
+  if (note) {
+    new ResizeObserver(() => { if (!userSize) layout(); }).observe(note);
+    document.fonts.ready.then(() => requestAnimationFrame(() => { layout(); drawDoodles(); }));
+  }
+}
 syncUI();
 status.zoom();
 syncHistoryButtons();
