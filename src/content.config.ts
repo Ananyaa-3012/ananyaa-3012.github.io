@@ -56,6 +56,7 @@ const personal = defineCollection({
     icon: z.string().optional(),
     items: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),
+    links: z.array(link).default([]),
     order: z.number().default(0),
   }),
 });

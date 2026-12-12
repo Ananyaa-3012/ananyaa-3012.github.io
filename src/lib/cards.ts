@@ -111,7 +111,7 @@ export async function loadSection(id: SectionId): Promise<SectionItem[]> {
           meta: e.data.since,
           chips: e.data.items,
           highlights: e.data.highlights,
-          links: [],
+          links: e.data.links,
           icon: e.data.icon,
           hasBody: hasBody(e),
         },
