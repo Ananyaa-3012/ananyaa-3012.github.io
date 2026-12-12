@@ -33,6 +33,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/ananyaa.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
       (() => {
@@ -193,9 +195,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <!-- ============ Peek templates shared by every page ============ -->
     <template id="peek-about" data-title="About me">
-      <div class="peek-head">
-        <h2>Hi, I'm {SITE.name}</h2>
-        <p class="peek-sub">{SITE.tagline}</p>
+      <div class="peek-head about-head">
+        <img class="photo" src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="140" height="140" />
+        <div>
+          <h2>Hi, I'm {SITE.name}</h2>
+          <p class="peek-sub">{SITE.tagline}</p>
+        </div>
       </div>
       <div class="prose">
         <p>I am an AI researcher at IIT Madras's Wadhwani School of Data Science and AI, working on automating binary and firmware reverse engineering with LLMs, including building a benchmark and dataset to evaluate how well models analyze binaries. I also built a RAG retrieval system for an air-gapped scientific facility.</p>

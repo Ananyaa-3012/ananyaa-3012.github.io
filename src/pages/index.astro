@@ -9,7 +9,10 @@ import { SITE, SECTIONS } from '../config/site';
       <button class="note-close" aria-label="Hide this note" title="Hide this note">×</button>
     </div>
     <div class="note-body">
-      <h1>Hi, I'm {SITE.name}.</h1>
+      <div class="note-intro">
+        <img class="photo" src="/images/ananyaa.jpg" alt={`Photo of ${SITE.name}`} width="88" height="88" />
+        <h1>Hi, I'm {SITE.name}.</h1>
+      </div>
       <p>AI researcher at IIT Madras, using LLMs to reverse engineer firmware and binaries.</p>
       <p>This whole page is a working Paint canvas. Pick a tool up top and doodle.</p>
       <p class="note-links">
