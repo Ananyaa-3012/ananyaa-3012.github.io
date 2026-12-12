@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import PaintWindow from '../../layouts/PaintWindow.astro';
+import { getPosts, formatDate } from '../../lib/cards';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<PaintWindow title={post.data.title} active="blog" description={post.data.summary || undefined}>
+  <div class="sheet-content">
+    <article class="post">
+      <a class="post-back" href="/blog/">← All posts</a>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.tags.length > 0 && <span class="chips">{post.data.tags.map((t) => <span class="chip-tag">{t}</span>)}</span>}
+      </p>
+      <div class="prose"><Content /></div>
+    </article>
+  </div>
+</PaintWindow>

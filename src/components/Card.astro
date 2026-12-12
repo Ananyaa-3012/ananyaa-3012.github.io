@@ -1,0 +1,35 @@
+---
+import type { CardData } from '../lib/cards';
+
+interface Props {
+  card: CardData;
+  index: number;
+}
+const { card, index } = Astro.props;
+const ACCENTS = ['#ed1c24', '#ff7f27', '#22b14c', '#00a2e8', '#3f48cc', '#a349a4', '#ffc90e', '#b97a57'];
+const TILTS = [-1.1, 0.7, -0.4, 1, -0.8, 0.3, 0.9, -0.6];
+const accent = ACCENTS[index % ACCENTS.length];
+const tilt = TILTS[index % TILTS.length];
+const maxChips = 8;
+---
+<a
+  class="card"
+  href={`#${card.id}`}
+  data-peek={card.id}
+  data-group={card.group}
+  style={`--accent:${accent};--tilt:${tilt}deg`}
+>
+  <span class="card-band" aria-hidden="true"></span>
+  <span class="card-title">{card.title}</span>
+  {card.subtitle && <span class="card-sub">{card.subtitle}</span>}
+  {card.meta && <span class="card-meta">{card.meta}</span>}
+  {card.highlights.length > 0 && (
+    <span class="card-highlights">{card.highlights.map((h) => <span class="hl">{h}</span>)}</span>
+  )}
+  {card.chips.length > 0 && (
+    <span class="chips">
+      {card.chips.slice(0, maxChips).map((c) => <span class="chip-tag">{c}</span>)}
+      {card.chips.length > maxChips && <span class="chip-tag more">+{card.chips.length - maxChips}</span>}
+    </span>
+  )}
+</a>

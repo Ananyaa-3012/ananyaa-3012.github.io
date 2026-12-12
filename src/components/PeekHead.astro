@@ -1,0 +1,20 @@
+---
+import type { CardData } from '../lib/cards';
+
+interface Props {
+  card: CardData;
+}
+const { card } = Astro.props;
+---
+<div class="peek-head">
+  <h2>{card.title}</h2>
+  {card.subtitle && <p class="peek-sub">{card.subtitle}</p>}
+  {card.meta && <p class="peek-meta">{card.meta}</p>}
+  {card.highlights.length > 0 && <p class="card-highlights">{card.highlights.map((h) => <span class="hl">{h}</span>)}</p>}
+  {card.chips.length > 0 && <p class="chips">{card.chips.map((c) => <span class="chip-tag">{c}</span>)}</p>}
+  {card.links.length > 0 && (
+    <p class="peek-links">
+      {card.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+    </p>
+  )}
+</div>

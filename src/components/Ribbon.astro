@@ -1,0 +1,152 @@
+---
+import Icon from './Icon.astro';
+
+const PALETTE = [
+  '#000000', '#7f7f7f', '#880015', '#ed1c24', '#ff7f27', '#fff200', '#22b14c', '#00a2e8', '#3f48cc', '#a349a4',
+  '#ffffff', '#c3c3c3', '#b97a57', '#ffaec9', '#ffc90e', '#efe4b0', '#b5e61d', '#99d9ea', '#7092be', '#c8bfe7',
+];
+---
+<div class="ribbon" id="ribbon" data-panel="home">
+  <!-- ===================== Home (tools) panel ===================== -->
+  <div class="ribbon-panel" data-panel-id="home" role="toolbar" aria-label="Paint tools">
+    <section class="group">
+      <div class="group-body">
+        <button class="rb rb-large" data-action="paste" title="Paste (Ctrl+V)"><Icon name="paste" /><span>Paste</span></button>
+        <div class="rb-col">
+          <button class="rb rb-small" data-action="cut" title="Cut (Ctrl+X)"><Icon name="cut" /><span>Cut</span></button>
+          <button class="rb rb-small" data-action="copy" title="Copy (Ctrl+C)"><Icon name="copy" /><span>Copy</span></button>
+        </div>
+      </div>
+      <div class="group-label">Clipboard</div>
+    </section>
+
+    <section class="group">
+      <div class="group-body">
+        <div class="rb-split">
+          <button class="rb rb-large" data-tool="select" title="Select"><Icon name="select" /><span>Select</span></button>
+          <button class="rb rb-drop" data-menu="select" aria-label="Selection options"><Icon name="caret" /></button>
+        </div>
+        <div class="rb-col">
+          <button class="rb rb-icon" data-action="crop" title="Crop to selection"><Icon name="crop" /></button>
+          <button class="rb rb-icon" data-action="resize" title="Resize (Ctrl+W)"><Icon name="resize" /></button>
+          <button class="rb rb-icon rb-with-caret" data-menu="rotate" title="Rotate or flip"><Icon name="rotate" /><Icon name="caret" /></button>
+        </div>
+      </div>
+      <div class="group-label">Image</div>
+    </section>
+
+    <section class="group">
+      <div class="group-body">
+        <div class="tool-grid">
+          <button class="rb rb-icon" data-tool="pencil" title="Pencil"><Icon name="pencil" /></button>
+          <button class="rb rb-icon" data-tool="fill" title="Fill with color"><Icon name="fill" /></button>
+          <button class="rb rb-icon" data-tool="text" title="Text"><Icon name="text" /></button>
+          <button class="rb rb-icon" data-tool="eraser" title="Eraser"><Icon name="eraser" /></button>
+          <button class="rb rb-icon" data-tool="picker" title="Color picker"><Icon name="picker" /></button>
+          <button class="rb rb-icon" data-tool="magnifier" title="Magnifier (left click: in, right click: out)"><Icon name="magnifier" /></button>
+        </div>
+      </div>
+      <div class="group-label">Tools</div>
+    </section>
+
+    <section class="group">
+      <div class="group-body">
+        <div class="rb-split">
+          <button class="rb rb-large" data-tool="brush" title="Brushes"><Icon name="brush" /><span>Brushes</span></button>
+          <button class="rb rb-drop" data-menu="brushes" aria-label="Choose brush"><Icon name="caret" /></button>
+        </div>
+      </div>
+      <div class="group-label">&nbsp;</div>
+    </section>
+
+    <section class="group">
+      <div class="group-body">
+        <div class="shape-gallery" id="shape-gallery" role="listbox" aria-label="Shapes"></div>
+        <div class="rb-col">
+          <button class="rb rb-small" data-menu="outline" title="Shape outline"><Icon name="outline" /><span>Outline</span><Icon name="caret" /></button>
+          <button class="rb rb-small" data-menu="fill" title="Shape fill"><Icon name="fillshape" /><span>Fill</span><Icon name="caret" /></button>
+        </div>
+      </div>
+      <div class="group-label">Shapes</div>
+    </section>
+
+    <section class="group">
+      <div class="group-body">
+        <button class="rb rb-large" data-menu="size" title="Size"><Icon name="size" /><span>Size <Icon name="caret" /></span></button>
+      </div>
+      <div class="group-label">&nbsp;</div>
+    </section>
+
+    <section class="group group-colors">
+      <div class="group-body">
+        <button class="rb rb-large color-slot" data-color-slot="1" aria-pressed="true" title="Color 1 (foreground): left click to draw"><span class="chip" id="chip1"></span><span>Color<br />1</span></button>
+        <button class="rb rb-large color-slot" data-color-slot="2" aria-pressed="false" title="Color 2 (background): right click to draw"><span class="chip" id="chip2"></span><span>Color<br />2</span></button>
+        <div class="palette" id="palette">
+          {PALETTE.map((c) => <button class="swatch" style={`--c:${c}`} data-color={c} title={c} aria-label={`Color ${c}`} />)}
+          {Array.from({ length: 10 }).map(() => <button class="swatch empty" disabled aria-label="Empty custom color" />)}
+        </div>
+        <label class="rb rb-large" title="Edit colors">
+          <Icon name="editColors" /><span>Edit<br />colors</span>
+          <input type="color" id="edit-color" class="visually-hidden" value="#3f48cc" />
+        </label>
+      </div>
+      <div class="group-label">Colors</div>
+    </section>
+  </div>
+
+  <!-- ===================== View panel ===================== -->
+  <div class="ribbon-panel" data-panel-id="view" role="toolbar" aria-label="View options">
+    <section class="group">
+      <div class="group-body">
+        <button class="rb rb-large" data-action="zoom-in" title="Zoom in"><Icon name="zoomIn" /><span>Zoom<br />in</span></button>
+        <button class="rb rb-large" data-action="zoom-out" title="Zoom out"><Icon name="zoomOut" /><span>Zoom<br />out</span></button>
+        <button class="rb rb-large" data-action="zoom-100" title="100%"><Icon name="zoom100" /><span>100<br />%</span></button>
+      </div>
+      <div class="group-label">Zoom</div>
+    </section>
+    <section class="group">
+      <div class="group-body rb-col checks">
+        <label class="rb-check"><input type="checkbox" data-toggle="rulers" /><Icon name="rulers" />Rulers</label>
+        <label class="rb-check"><input type="checkbox" data-toggle="grid" /><Icon name="gridlines" />Gridlines</label>
+        <label class="rb-check"><input type="checkbox" data-toggle="status" checked /><Icon name="statusbar" />Status bar</label>
+      </div>
+      <div class="group-label">Show or hide</div>
+    </section>
+    <section class="group">
+      <div class="group-body">
+        <button class="rb rb-large" data-action="fullscreen" title="Full screen"><Icon name="fullscreen" /><span>Full<br />screen</span></button>
+        <button class="rb rb-large" data-action="theme" title="Switch light / dark"><Icon name="themeBig" /><span class="theme-label">Dark<br />mode</span></button>
+      </div>
+      <div class="group-label">Display</div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== Drop-down menus ===================== -->
+<div class="menu" id="menu-select" role="menu" hidden>
+  <div class="menu-title">Selection shapes</div>
+  <button role="menuitemradio" data-select-mode="rect">Rectangular selection</button>
+  <button role="menuitemradio" data-select-mode="free">Free-form selection</button>
+  <div class="menu-title">Selection options</div>
+  <button role="menuitem" data-action="select-all">Select all <kbd>Ctrl+A</kbd></button>
+  <button role="menuitem" data-action="delete-selection">Delete <kbd>Del</kbd></button>
+</div>
+<div class="menu" id="menu-rotate" role="menu" hidden>
+  <button role="menuitem" data-rotate="r90">Rotate right 90°</button>
+  <button role="menuitem" data-rotate="l90">Rotate left 90°</button>
+  <button role="menuitem" data-rotate="r180">Rotate 180°</button>
+  <button role="menuitem" data-rotate="fv">Flip vertical</button>
+  <button role="menuitem" data-rotate="fh">Flip horizontal</button>
+</div>
+<div class="menu menu-brushes" id="menu-brushes" role="menu" hidden></div>
+<div class="menu" id="menu-outline" role="menu" hidden>
+  <button role="menuitemradio" data-outline="none">No outline</button>
+  <button role="menuitemradio" data-outline="solid">Solid color</button>
+</div>
+<div class="menu" id="menu-fill" role="menu" hidden>
+  <button role="menuitemradio" data-fill="none">No fill</button>
+  <button role="menuitemradio" data-fill="solid">Solid color (uses Color 2)</button>
+</div>
+<div class="menu menu-size" id="menu-size" role="menu" hidden>
+  {[0, 1, 2, 3].map((i) => <button role="menuitemradio" data-size={i}><span class="size-line" /></button>)}
+</div>

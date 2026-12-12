@@ -1,0 +1,25 @@
+---
+import PaintWindow from '../layouts/PaintWindow.astro';
+import { SITE, SECTIONS } from '../config/site';
+---
+<PaintWindow title="Untitled" active="home">
+  <aside class="sheet-note" id="intro-note" aria-label="Introduction">
+    <div class="note-grip" title="Drag me">
+      <span>hello.txt</span>
+      <button class="note-close" aria-label="Hide this note" title="Hide this note">×</button>
+    </div>
+    <div class="note-body">
+      <h1>Hi, I'm {SITE.name}.</h1>
+      <p>AI researcher at IIT Madras, using LLMs to reverse engineer firmware and binaries.</p>
+      <p>This whole page is a working Paint canvas. Pick a tool up top and doodle.</p>
+      <p class="note-links">
+        {SECTIONS.map((s) => <a href={`/${s.id}/`}>{s.label}</a>)}
+      </p>
+      <p class="note-links small">
+        <a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={`mailto:${SITE.email}`}>Email</a>
+      </p>
+    </div>
+  </aside>
+</PaintWindow>

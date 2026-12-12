@@ -1,0 +1,220 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Ribbon from '../components/Ribbon.astro';
+import { SITE, SECTIONS } from '../config/site';
+import { getPosts, formatDate } from '../lib/cards';
+
+interface Props {
+  /** Page name shown in the title bar, e.g. "Education" */
+  title: string;
+  /** Which tab is highlighted: 'home', a section id, or 'blog' for posts */
+  active: string;
+  description?: string;
+}
+
+const { title, active, description = SITE.description } = Astro.props;
+const windowTitle = `${title} - Paint`;
+const docTitle = active === 'home' ? `${SITE.name} - Paint` : `${title} - ${SITE.name}`;
+const recent = (await getPosts()).slice(0, 6);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
+    <meta property="og:title" content={docTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        const c = localStorage.getItem('ribbon-collapsed');
+        if (c === '1' || (c === null && innerWidth < 700)) document.documentElement.classList.add('ribbon-collapsed');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app" id="app" data-page={active}>
+      <!-- ============ Title bar ============ -->
+      <header class="titlebar">
+        <div class="qat" role="toolbar" aria-label="Quick access">
+          <a class="qat-app" href="/" title="Home"><Icon name="app" /></a>
+          <span class="qat-sep" aria-hidden="true"></span>
+          <button class="qat-btn" data-action="undo" title="Undo (Ctrl+Z)" disabled><Icon name="undo" /></button>
+          <button class="qat-btn" data-action="redo" title="Redo (Ctrl+Y)" disabled><Icon name="redo" /></button>
+        </div>
+        <div class="window-title">{windowTitle}</div>
+        <div class="window-controls">
+          <button class="wc wc-theme" data-action="theme" title="Switch light / dark">
+            <Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" />
+          </button>
+          <button class="wc" data-action="minimize" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 8.5h10" stroke="currentColor" /></svg></button>
+          <button class="wc" data-action="fullscreen" title="Maximize" aria-label="Maximize"><svg viewBox="0 0 10 10" width="10" height="10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" /></svg></button>
+          <button class="wc wc-close" data-action="close" title="Close" aria-label="Close"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.2" /></svg></button>
+        </div>
+      </header>
+
+      <!-- ============ Tabs ============ -->
+      <nav class="tabs" aria-label="Site sections">
+        <button class="file-btn" id="file-btn" aria-haspopup="menu" aria-expanded="false">File</button>
+        <div class="tab-list">
+          <a class="tab" href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+          {SECTIONS.map((s) => (
+            <a class="tab" href={`/${s.id}/`} aria-current={active === s.id ? 'page' : undefined}>{s.label}</a>
+          ))}
+          <button class="tab" id="view-tab" aria-pressed="false">View</button>
+        </div>
+        <div class="tabs-right">
+          <button class="tab-icon" data-action="collapse" title="Minimize the ribbon" aria-label="Minimize the ribbon"><Icon name="chevronUp" class="when-expanded" /><Icon name="chevronDown" class="when-collapsed" /></button>
+          <button class="tab-icon" data-action="help" title="Help" aria-label="Help"><Icon name="help" /></button>
+        </div>
+      </nav>
+
+      <Ribbon />
+
+      <!-- ============ Workspace ============ -->
+      <main class="workspace" id="workspace">
+        <div class="ws-inner">
+          <div class="sheet-wrap" id="sheet-wrap">
+            <div class="ruler ruler-h" aria-hidden="true"></div>
+            <div class="ruler ruler-v" aria-hidden="true"></div>
+            <div class="sheet" id="sheet" data-tool="pencil">
+              <canvas id="paint" aria-label="Drawing canvas" role="img"></canvas>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div class="gridlines" aria-hidden="true"></div>
+              <slot />
+            </div>
+            <div class="handle" data-dir="e" title="Resize canvas"></div>
+            <div class="handle" data-dir="s" title="Resize canvas"></div>
+            <div class="handle" data-dir="se" title="Resize canvas"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ============ Status bar ============ -->
+      <footer class="statusbar">
+        <div class="sb-cell sb-pos"><Icon name="cursorPos" /><span id="sb-pos"></span></div>
+        <div class="sb-cell sb-sel"><Icon name="selSize" /><span id="sb-sel"></span></div>
+        <div class="sb-cell sb-size"><Icon name="canvasSize" /><span id="sb-size"></span></div>
+        <div class="sb-zoom">
+          <span id="sb-zoom">100%</span>
+          <button class="sb-btn" data-action="zoom-out" aria-label="Zoom out">−</button>
+          <input type="range" id="zoom-slider" min="0" max="8" step="1" value="3" aria-label="Zoom" />
+          <button class="sb-btn" data-action="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ============ File menu ============ -->
+    <div class="file-menu" id="file-menu" role="menu" hidden>
+      <div class="fm-left">
+        <button role="menuitem" data-action="new"><Icon name="newdoc" /><span><b>New</b><small>Clear the canvas</small></span></button>
+        <button role="menuitem" data-action="open"><Icon name="open" /><span><b>Open</b><small>Put an image from your computer on the canvas</small></span></button>
+        <hr />
+        <button role="menuitem" data-peek="about"><Icon name="user" /><span><b>About me</b></span></button>
+        <button role="menuitem" data-peek="contact"><Icon name="mail" /><span><b>Contact</b></span></button>
+        {SITE.resume && <a role="menuitem" href={SITE.resume} target="_blank" rel="noopener"><Icon name="doc" /><span><b>Resume</b><small>PDF</small></span></a>}
+        <a role="menuitem" href="/rss.xml"><Icon name="rss" /><span><b>RSS feed</b></span></a>
+        <hr />
+        <button role="menuitem" data-action="close"><Icon name="exit" /><span><b>Exit</b></span></button>
+      </div>
+      <div class="fm-right">
+        <div class="fm-heading">Recent posts</div>
+        {recent.length === 0 && <p class="fm-empty">Nothing published yet.</p>}
+        <ol>
+          {recent.map((p, i) => (
+            <li><a href={`/blog/${p.id}/`}><span class="fm-num">{i + 1}</span><span>{p.data.title}<small>{formatDate(p.data.date)}</small></span></a></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <input type="file" id="open-file" accept="image/*" hidden />
+
+    <!-- ============ Centre peek ============ -->
+    <dialog class="win-dialog peek" id="peek" aria-labelledby="peek-title">
+      <div class="dlg-frame">
+        <div class="dlg-titlebar">
+          <span class="dlg-title" id="peek-title"></span>
+          <a class="dlg-open" id="peek-page" href="#" hidden>Open as page ↗</a>
+          <button class="dlg-close" data-close aria-label="Close"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.3" /></svg></button>
+        </div>
+        <div class="dlg-body peek-body" id="peek-body"></div>
+      </div>
+    </dialog>
+
+    <!-- ============ Message box ============ -->
+    <dialog class="win-dialog msg" id="msg" aria-labelledby="msg-title">
+      <div class="dlg-frame">
+        <div class="dlg-titlebar">
+          <span class="dlg-title" id="msg-title">Paint</span>
+          <button class="dlg-close" data-close aria-label="Close"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.3" /></svg></button>
+        </div>
+        <div class="dlg-body msg-body" id="msg-body"></div>
+        <div class="dlg-buttons"><button class="btn btn-primary" data-close>OK</button></div>
+      </div>
+    </dialog>
+
+    <!-- ============ Resize dialog ============ -->
+    <dialog class="win-dialog" id="resize-dialog" aria-labelledby="resize-title">
+      <form class="dlg-frame" method="dialog">
+        <div class="dlg-titlebar">
+          <span class="dlg-title" id="resize-title">Resize</span>
+          <button class="dlg-close" value="cancel" aria-label="Close"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.3" /></svg></button>
+        </div>
+        <div class="dlg-body resize-body">
+          <fieldset>
+            <legend>Resize <span id="resize-target">the picture</span></legend>
+            <div class="radio-row">
+              By: <label><input type="radio" name="unit" value="percent" checked /> Percentage</label>
+              <label><input type="radio" name="unit" value="pixels" /> Pixels</label>
+            </div>
+            <label class="field">Horizontal: <input type="number" name="h" min="1" max="10000" required /></label>
+            <label class="field">Vertical: <input type="number" name="v" min="1" max="10000" required /></label>
+            <label><input type="checkbox" name="keep" checked /> Maintain aspect ratio</label>
+          </fieldset>
+        </div>
+        <div class="dlg-buttons">
+          <button class="btn btn-primary" value="ok">OK</button>
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ============ Peek templates shared by every page ============ -->
+    <template id="peek-about" data-title="About me">
+      <div class="peek-head">
+        <h2>Hi, I'm {SITE.name}</h2>
+        <p class="peek-sub">{SITE.tagline}</p>
+      </div>
+      <div class="prose">
+        <p>I am an AI researcher at IIT Madras's Wadhwani School of Data Science and AI, working on automating binary and firmware reverse engineering with LLMs, including building a benchmark and dataset to evaluate how well models analyze binaries. I also built a RAG retrieval system for an air-gapped scientific facility.</p>
+        <p>I hold a B.S. in Data Science and Applications from IIT Madras and a B.Sc. in Computer Science from M.O.P. Vaishnav College for Women, and I have industry experience building production observability systems at VuNet Systems.</p>
+        <p>Every tab above is a page of this site, and every page is also a canvas. Draw wherever you like.</p>
+      </div>
+    </template>
+    <template id="peek-contact" data-title="Contact">
+      <div class="peek-head"><h2>Say hello</h2></div>
+      <ul class="contact-list">
+        <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><Icon name="app" /><a href={SITE.github} target="_blank" rel="noopener">GitHub: Ananyaa-3012</a></li>
+        <li><Icon name="user" /><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </template>
+    <slot name="templates" />
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

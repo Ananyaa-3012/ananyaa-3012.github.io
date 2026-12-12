@@ -1,0 +1,57 @@
+// Original icon set for the ribbon, drawn as small SVGs.
+// Each icon is [viewBox size, inner SVG markup]. `currentColor` follows the theme's text colour.
+
+const S = 'stroke-linecap="round" stroke-linejoin="round"';
+
+export const ICONS: Record<string, [number, string]> = {
+  app: [16, `<path d="M8 1.5C4.2 1.5 1.5 4.3 1.5 7.6c0 3.4 2.7 6.9 6 6.9 1.1 0 1.5-.7 1.5-1.3 0-.8-.6-1-.6-1.7 0-.7.5-1.1 1.3-1.1h1.7c1.9 0 3.1-1.4 3.1-3.2 0-3.2-2.9-5.7-6.5-5.7z" fill="#f3e3c3" stroke="#9a7640"/><circle cx="5" cy="5.5" r="1.2" fill="#ed1c24"/><circle cx="8" cy="4.2" r="1.2" fill="#e6c700"/><circle cx="11" cy="5.5" r="1.2" fill="#22b14c"/><circle cx="4.5" cy="9" r="1.2" fill="#00a2e8"/>`],
+  save: [16, `<path d="M2 2.5h9.5L14 5v8.5H2z" fill="#5b6fc2" stroke="#2f3f8a"/><rect x="4.5" y="2.5" width="6" height="3.5" fill="#e8ecf5"/><rect x="4" y="9" width="8" height="4.5" fill="#fff" stroke="#2f3f8a" stroke-width=".6"/>`],
+  undo: [16, `<path d="M5.5 4H10a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="#2f6fd0" stroke-width="1.8" ${S}/><path d="M6.5 1 3 4l3.5 3z" fill="#2f6fd0"/>`],
+  redo: [16, `<path d="M10.5 4H6a3.5 3.5 0 0 0 0 7h4" fill="none" stroke="#2f6fd0" stroke-width="1.8" ${S}/><path d="M9.5 1 13 4 9.5 7z" fill="#2f6fd0"/>`],
+  help: [16, `<circle cx="8" cy="8" r="6.5" fill="#2f6fd0"/><path d="M6 6.2a2 2 0 1 1 2.6 1.9c-.5.2-.6.5-.6 1v.4" fill="none" stroke="#fff" stroke-width="1.4" ${S}/><circle cx="8" cy="11.6" r=".9" fill="#fff"/>`],
+  chevronUp: [16, `<path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" ${S}/>`],
+  chevronDown: [16, `<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" ${S}/>`],
+  caret: [8, `<path d="M1.5 3h5L4 6z" fill="currentColor"/>`],
+  sun: [16, `<circle cx="8" cy="8" r="3" fill="#ffc90e" stroke="#c98a00"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="#c98a00" stroke-width="1.3" ${S}/>`],
+  moon: [16, `<path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="#c8bfe7" stroke="#6b5fb0"/>`],
+
+  paste: [32, `<rect x="4" y="5" width="18" height="23" rx="2" fill="#c08e5e" stroke="#7a5230"/><rect x="7" y="9" width="12" height="16" fill="#fbf7ef" stroke="#a7927a"/><rect x="9" y="3" width="8" height="5" rx="1.5" fill="#a3acb8" stroke="#5f6770"/><rect x="14" y="13" width="14" height="16" fill="#fff" stroke="#3f78c6"/><path d="M17 17h8M17 20h8M17 23h5" stroke="#9db7dc" stroke-width="1.2"/>`],
+  cut: [16, `<circle cx="4.5" cy="12" r="2.2" fill="none" stroke="#2f6fd0" stroke-width="1.4"/><circle cx="11.5" cy="12" r="2.2" fill="none" stroke="#2f6fd0" stroke-width="1.4"/><path d="M6.1 10.4 11.6 1.5M9.9 10.4 4.4 1.5" stroke="#76808c" stroke-width="1.4" ${S}/>`],
+  copy: [16, `<rect x="1.5" y="1.5" width="8" height="10" fill="#fff" stroke="#76808c"/><rect x="6.5" y="4.5" width="8" height="10" fill="#fff" stroke="#2f6fd0"/><path d="M8.5 7.5h4M8.5 9.5h4M8.5 11.5h3" stroke="#9db7dc"/>`],
+  select: [32, `<rect x="4.5" y="6.5" width="23" height="19" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M20 18v9l2.3-2.2 1.7 3.7 1.6-.7-1.7-3.6 3.1-.2z" fill="#fff" stroke="#222" stroke-width=".9"/>`],
+  crop: [16, `<path d="M4 1v11h11M1 4h11v11" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="5" y="5" width="6" height="6" fill="#99d9ea"/>`],
+  resize: [16, `<rect x="1.5" y="6.5" width="8" height="8" fill="#fff" stroke="#76808c"/><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="#2f6fd0" stroke-dasharray="2 1.5"/><path d="M8 8l5-5M9.5 3H13v3.5" fill="none" stroke="#2f6fd0" stroke-width="1.3" ${S}/>`],
+  rotate: [16, `<rect x="2.5" y="6.5" width="7" height="7" fill="#b5e61d" stroke="#4f7d0b"/><path d="M7 2.5a6 6 0 0 1 6.5 5.5" fill="none" stroke="#2f6fd0" stroke-width="1.5" ${S}/><path d="M11.4 7.4 13.6 10l2-2.8z" fill="#2f6fd0"/>`],
+  pencil: [16, `<path d="M2 14l.9-3.4 8-8 2.5 2.5-8 8z" fill="#f6c343" stroke="#8a6d1d" stroke-width=".9"/><path d="M2 14l.9-3.4 2.5 2.5z" fill="#f2dcb8"/><path d="M10.9 2.6l2.5 2.5 1-1a1.1 1.1 0 0 0 0-1.6l-.9-.9a1.1 1.1 0 0 0-1.6 0z" fill="#ec6b80" stroke="#8a3a4a" stroke-width=".9"/>`],
+  fill: [16, `<path d="M2.5 7.5 7.5 2.5l5 5-5 5z" fill="#e7edf4" stroke="#56606b"/><path d="M2.6 7.6h9.8L7.5 12.5z" fill="#00a2e8"/><path d="M13.8 9.6c.8 1.2 1.3 2 1.3 2.7a1.3 1.3 0 0 1-2.6 0c0-.7.5-1.5 1.3-2.7z" fill="#00a2e8"/>`],
+  text: [16, `<path d="M2.3 14.2 6.9 1.8h2.2l4.6 12.4h-2.3l-1.1-3.1H5.7l-1.1 3.1zM6.3 9.3h3.4L8 4.4z" fill="#2459a8"/>`],
+  eraser: [16, `<path d="M1.8 10.6 8.4 4l5.3 5.3-4.2 4.2H4.7z" fill="#f6b3c4" stroke="#9c4d64"/><path d="M8.4 4l2.2-2.2 5.3 5.3-2.2 2.2z" fill="#7fb5e8" stroke="#2f5f9c"/><path d="M5 14.5h10" stroke="currentColor" stroke-opacity=".5"/>`],
+  picker: [16, `<path d="M10.2 3.6l2.2 2.2-6.9 6.9-2.6.9.4-2.6z" fill="#e9f4fb" stroke="#56606b"/><path d="M9.4 2.8l3.8 3.8M11.2 1.6a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3l-1.8 1.8-3.2-3.2z" fill="#3f48cc" stroke="#283080"/><path d="M3.4 11.2l1.4 1.4-2 .9-.4-.4z" fill="#ed1c24"/>`],
+  magnifier: [16, `<circle cx="6.5" cy="6.5" r="4.5" fill="#dff1fb" stroke="#56606b" stroke-width="1.4"/><path d="M10 10l4.5 4.5" stroke="#8a6d1d" stroke-width="2.4" ${S}/>`],
+  brush: [32, `<path d="M21 3.5 27.8 10 17 20.5l-5.8-5.8z" fill="#c98b4e" stroke="#7a5230"/><path d="M11.2 14.7 17 20.5l-1.5 1.4-5.8-5.8z" fill="#a3acb8" stroke="#5f6770"/><path d="M9.7 16.1l5.8 5.8c-1.2 3.4-4.1 6.6-9.8 6.6 1.2-1.7 1.2-3.1 1.1-4.7-.1-3.5 1.1-6.1 2.9-7.7z" fill="#ed1c24" stroke="#8a1b1f"/>`],
+  shapes: [32, `<circle cx="11" cy="11" r="7" fill="#00a2e8" stroke="#1d6f9c"/><rect x="15" y="14" width="13" height="13" rx="1" fill="#ff7f27" stroke="#a84f12"/><path d="M8 28 13.5 18 19 28z" fill="#22b14c" stroke="#16702f"/>`],
+  outline: [16, `<rect x="2" y="3" width="12" height="10" rx="1" fill="none" stroke="#3f48cc" stroke-width="1.6"/><path d="M9.5 11.5l4-4" stroke="#8a6d1d" stroke-width="1.3"/>`],
+  fillshape: [16, `<rect x="2" y="3" width="12" height="10" rx="1" fill="#ffc90e" stroke="#a87e00"/>`],
+  size: [32, `<path d="M5 7h22" stroke="currentColor" stroke-width="1"/><path d="M5 12h22" stroke="currentColor" stroke-width="2"/><path d="M5 18h22" stroke="currentColor" stroke-width="3.5"/><path d="M5 25h22" stroke="currentColor" stroke-width="5.5"/>`],
+  editColors: [32, `<defs><linearGradient id="ec-h" x1="0" x2="1"><stop offset="0" stop-color="#f00"/><stop offset=".17" stop-color="#ff0"/><stop offset=".33" stop-color="#0f0"/><stop offset=".5" stop-color="#0ff"/><stop offset=".67" stop-color="#00f"/><stop offset=".83" stop-color="#f0f"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="ec-v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#777"/></linearGradient></defs><rect x="5" y="4" width="22" height="24" rx="2" fill="url(#ec-h)"/><rect x="5" y="4" width="22" height="24" rx="2" fill="url(#ec-v)" stroke="#555"/><circle cx="20" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.5"/>`],
+
+  zoomIn: [32, `<circle cx="13" cy="13" r="8.5" fill="#dff1fb" stroke="#56606b" stroke-width="2"/><path d="M19.5 19.5 27 27" stroke="#8a6d1d" stroke-width="4" ${S}/><path d="M9 13h8M13 9v8" stroke="#2f6fd0" stroke-width="2.2" ${S}/>`],
+  zoomOut: [32, `<circle cx="13" cy="13" r="8.5" fill="#dff1fb" stroke="#56606b" stroke-width="2"/><path d="M19.5 19.5 27 27" stroke="#8a6d1d" stroke-width="4" ${S}/><path d="M9 13h8" stroke="#2f6fd0" stroke-width="2.2" ${S}/>`],
+  zoom100: [32, `<rect x="4.5" y="6.5" width="23" height="19" rx="1.5" fill="#fff" stroke="#56606b"/><text x="16" y="20.5" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#2f6fd0">100%</text>`],
+  rulers: [16, `<rect x="1" y="1" width="14" height="4" fill="#f6e3a1" stroke="#a87e00" stroke-width=".8"/><rect x="1" y="1" width="4" height="14" fill="#f6e3a1" stroke="#a87e00" stroke-width=".8"/><path d="M7 1v2M9 1v2M11 1v2M13 1v2M1 7h2M1 9h2M1 11h2M1 13h2" stroke="#a87e00" stroke-width=".8"/>`],
+  gridlines: [16, `<rect x="1.5" y="1.5" width="13" height="13" fill="#fff" stroke="#76808c"/><path d="M5.8 1.5v13M10.2 1.5v13M1.5 5.8h13M1.5 10.2h13" stroke="#99b4d8"/>`],
+  statusbar: [16, `<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#76808c"/><rect x="1.5" y="10.5" width="13" height="3" fill="#2f6fd0"/>`],
+  fullscreen: [32, `<rect x="4.5" y="6.5" width="23" height="19" rx="1.5" fill="#dff1fb" stroke="#56606b"/><path d="M8 13v-3h4M24 13v-3h-4M8 19v3h4M24 19v3h-4" fill="none" stroke="#2f6fd0" stroke-width="2" ${S}/>`],
+  themeBig: [32, `<circle cx="16" cy="16" r="11" fill="#fff" stroke="#56606b" stroke-width="1.5"/><path d="M16 5a11 11 0 0 1 0 22z" fill="#2b2f3a"/><circle cx="11.5" cy="16" r="2.5" fill="#ffc90e"/><path d="M21.5 12.5a3.5 3.5 0 1 0 0 7 2.8 2.8 0 0 1 0-7z" fill="#c8bfe7"/>`],
+
+  newdoc: [16, `<path d="M3 1.5h6.5L13 5v9.5H3z" fill="#fff" stroke="#76808c"/><path d="M9.5 1.5V5H13" fill="none" stroke="#76808c"/>`],
+  open: [16, `<path d="M1.5 4V13.5h11l2-6.5H4.5l-2 6.5" fill="#ffd877" stroke="#a87e00"/><path d="M1.5 4V2.5h4l1 1.5h6v3" fill="#ffe8a6" stroke="#a87e00"/>`],
+  user: [16, `<circle cx="8" cy="5" r="3" fill="#ffaec9" stroke="#9c4d64"/><path d="M2.5 14.5c.5-3.3 2.8-5 5.5-5s5 1.7 5.5 5z" fill="#c8bfe7" stroke="#6b5fb0"/>`],
+  mail: [16, `<rect x="1.5" y="3.5" width="13" height="9" rx="1" fill="#fff" stroke="#2f6fd0"/><path d="M1.8 4 8 9l6.2-5" fill="none" stroke="#2f6fd0"/>`],
+  doc: [16, `<path d="M3 1.5h6.5L13 5v9.5H3z" fill="#fff" stroke="#ed1c24"/><path d="M5 7h6M5 9h6M5 11h4" stroke="#ed1c24" stroke-opacity=".6"/>`],
+  exit: [16, `<path d="M9.5 2.5h-6v11h6" fill="none" stroke="#76808c" stroke-width="1.4"/><path d="M7 8h7.5M11.5 5l3 3-3 3" fill="none" stroke="#ed1c24" stroke-width="1.6" ${S}/>`],
+  rss: [16, `<rect x="1" y="1" width="14" height="14" rx="3" fill="#ff7f27"/><circle cx="4.8" cy="11.2" r="1.4" fill="#fff"/><path d="M3.5 7.2a5.3 5.3 0 0 1 5.3 5.3M3.5 3.8a8.7 8.7 0 0 1 8.7 8.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`],
+  cursorPos: [16, `<path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor"/>`],
+  selSize: [16, `<rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="currentColor" stroke-dasharray="2 1.5"/>`],
+  canvasSize: [16, `<rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="currentColor"/><path d="M11 12.5l2.5-2.5" stroke="currentColor"/>`],
+};

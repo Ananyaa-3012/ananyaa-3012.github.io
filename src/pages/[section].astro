@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import PaintWindow from '../layouts/PaintWindow.astro';
+import Card from '../components/Card.astro';
+import PeekHead from '../components/PeekHead.astro';
+import { SITE, SECTIONS } from '../config/site';
+import { loadSection } from '../lib/cards';
+
+export function getStaticPaths() {
+  return SECTIONS.map((section) => ({ params: { section: section.id }, props: { section } }));
+}
+
+const { section } = Astro.props;
+const items = await Promise.all(
+  (await loadSection(section.id)).map(async (item) => ({ ...item, Content: (await render(item.entry)).Content })),
+);
+const groups = [...new Set(items.map((i) => i.card.group).filter((g): g is string => !!g))];
+---
+<PaintWindow title={section.label} active={section.id} description={section.blurb ? `${section.label}: ${section.blurb}` : `${section.label} - ${SITE.name}`}>
+  <div class="sheet-content">
+    <header class="sheet-head">
+      <h1>{section.label}</h1>
+      {section.blurb && <p>{section.blurb}</p>}
+      {groups.length > 1 && (
+        <div class="filters" role="group" aria-label="Filter">
+          <button class="filter" data-filter="" aria-pressed="true">All</button>
+          {groups.map((g) => <button class="filter" data-filter={g} aria-pressed="false">{g}</button>)}
+        </div>
+      )}
+    </header>
+
+    {items.length > 0 ? (
+      <div class="card-grid" data-section={section.id}>
+        {items.map((item, i) => <Card card={item.card} index={i} />)}
+      </div>
+    ) : (
+      <p class="empty-note">Nothing here yet. Draw something while you wait?</p>
+    )}
+  </div>
+
+  <Fragment slot="templates">
+    {items.map((item) => (
+      <template id={`peek-${item.card.id}`} data-title={item.card.title} data-href={item.card.href}>
+        <PeekHead card={item.card} />
+        {item.card.hasBody ? (
+          <div class="prose"><item.Content /></div>
+        ) : (
+          <p class="peek-empty">No notes yet.</p>
+        )}
+      </template>
+    ))}
+  </Fragment>
+</PaintWindow>
