@@ -15,7 +15,7 @@ interface Props {
 
 const { title, active, description = SITE.description } = Astro.props;
 const windowTitle = `${title} - Paint`;
-const docTitle = active === 'home' ? `${SITE.name} - Paint` : `${title} - ${SITE.name}`;
+const docTitle = active === 'home' ? `${SITE.name} - Portfolio` : `${title} | ${SITE.name} - Portfolio`;
 const recent = (await getPosts()).slice(0, 6);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
